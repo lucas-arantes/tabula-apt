@@ -1,0 +1,558 @@
+Package: tabula-acessibilidade
+Architecture: all
+Version: 0.3.0~alpha.1
+Priority: optional
+Section: misc
+Maintainer: Projeto Tabula <contato@pospor.com>
+Installed-Size: 90
+Depends: dbus-daemon, dconf-cli, fonts-opendyslexic, libglib2.0-bin, libnotify-bin, onboard, orca, procps, speech-dispatcher, speech-dispatcher-espeak-ng, tabula-base, tabula-tema, x11-xserver-utils, xfconf
+Recommends: rhvoice-brazilian-portuguese, speech-dispatcher-rhvoice, tabula-vlibras
+Filename: pool/main/0.3/tabula-acessibilidade_0.3.0~alpha.1_all.deb
+Size: 14664
+MD5sum: 32e0e5b02ef8e24a4c251075275cfd61
+SHA1: 7e106cbb9b98fe7f450f0512ebb7873b5530c856
+SHA256: 65ea2de56c07620c322204ebdc99b528aa9275609c283633f35d04d533683b04
+SHA512: 67be994b8b9e1990cb3a8df1b596915faeb9502578beca174e65dc774d62a6eeedb4bffc01762d793fbea59218cea5c56380c8d943d29a5c82c82c1403c3de52
+Homepage: https://github.com/lucas-arantes/tabula-os
+Description: Tabula accessibility: screen reader, on-screen keyboard, high contrast
+ Tabula is a Debian Pure Blend for Brazilian schools and families.
+ .
+ The Orca screen reader speaks Brazilian Portuguese with the RHVoice voice
+ Leticia, which works with no internet, and falls back to eSpeak NG. Onboard
+ is the on-screen keyboard. High contrast uses GTK's own HighContrast theme;
+ larger text and the OpenDyslexic font are options too.
+ .
+ Each feature can be turned on for the current session with a shortcut or
+ the menu, saved for an account in the Central da Escola (kept through the
+ lab reset), or left on at the login screen. Super+Alt+S turns the screen
+ reader on and off at the login screen and in every session.
+
+Package: tabula-base
+Architecture: all
+Version: 0.3.0~alpha.1
+Priority: optional
+Section: misc
+Maintainer: Projeto Tabula <contato@pospor.com>
+Installed-Size: 391
+Depends: fonts-crosextra-caladea, fonts-crosextra-carlito, fonts-inter, fonts-liberation2, lightdm, mate-polkit, pipewire-audio, slick-greeter, systemd-zram-generator, tabula-repositorio, tabula-tema, udisks2, xdg-user-dirs, xdg-user-dirs-gtk, xfce4, xfce4-notifyd, xfce4-power-manager, xfce4-power-manager-plugins, xfce4-pulseaudio-plugin, xfce4-screensaver, xfce4-terminal, xfce4-whiskermenu-plugin, xinput
+Recommends: atril, blueman, cups, exfatprogs, firefox-esr, firefox-esr-l10n-pt-br, fonts-noto-color-emoji, galculator, gvfs-backends, hplip, mousepad, network-manager-gnome, ntfs-3g, pavucontrol, printer-driver-gutenprint, ristretto, system-config-printer, tabula-acessibilidade, thunar-archive-plugin, unattended-upgrades, vlc, xarchiver, xfce4-screenshooter, xfce4-taskmanager
+Conflicts: light-locker
+Breaks: tabula-acessibilidade (<< 0.3.0~alpha.1), tabula-laboratorio (<< 0.3.0~alpha.1)
+Replaces: tabula-acessibilidade (<< 0.3.0~alpha.1)
+Filename: pool/main/0.3/tabula-base_0.3.0~alpha.1_all.deb
+Size: 71480
+MD5sum: 54ee232bd7c5c65ba1deb07dc92cbd10
+SHA1: 82df6fce4c0328abf080123746b75848cf80286e
+SHA256: 3c61bd209ff4a60c562650c7151bd024019feca3e2dfa623e736b07fa8aa7ae0
+SHA512: f68cb426fccb42441753eff497054bcb87ef5976f36bfecb178eab7470af7fb2abea81e9d5459c8b802ad0807ffb4f3947abb769a9a66e7cbc46ab977111c656
+Homepage: https://github.com/lucas-arantes/tabula-os
+Description: Tabula base system for all profiles
+ Tabula is a Debian Pure Blend for Brazilian schools and families.
+ .
+ This package sets up what every Tabula computer shares: the Xfce desktop
+ with a familiar bottom panel and start menu, Brazilian Portuguese defaults,
+ fonts metric-compatible with common office documents, zram swap for
+ computers with little memory, automatic security updates, Firefox with
+ telemetry and sponsored content turned off (and a few settings locked in
+ the children's and students' shared accounts), and a disk scheduler that
+ keeps the desktop responsive on hard drives.
+ .
+ Accessibility (tabula-acessibilidade) is recommended, so every install has
+ the screen reader, on-screen keyboard and high contrast ready.
+
+Package: tabula-central
+Architecture: all
+Version: 0.3.0~alpha.1
+Priority: optional
+Section: admin
+Maintainer: Projeto Tabula <contato@pospor.com>
+Installed-Size: 192
+Depends: gir1.2-gtk-3.0, pkexec, python3-gi, tabula-base, python3:any
+Recommends: pciutils, tabula-acessibilidade, tabula-conteudo, tabula-filtro, tabula-laboratorio, tabula-tempo
+Filename: pool/main/0.3/tabula-central_0.3.0~alpha.1_all.deb
+Size: 40500
+MD5sum: 4e3974546dadf0b7bf048c39fd203794
+SHA1: 495069d36cb0df2bc054a077aea18e75670b904d
+SHA256: 90e6e5a0ab2095108adb31afb3c1602fad2314d18cead8269636579092ffc69a
+SHA512: 5a53963e534f1350d3cc201c7912fdcfcba331c6b137192fcab2ec025f7a2c4075efc3404ca1304af2792e05ad9ec7d2ff4b119cfc980962ed488fe83c1b6d5f
+Homepage: https://github.com/lucas-arantes/tabula-os
+Description: Tabula's School Center, settings for the adult in charge
+ One window for the adult who looks after a Tabula computer: school or home
+ mode and the shared accounts, the lab templates, the website filter with its
+ lists of blocked and allowed websites, screen time for the children's
+ accounts at home, the accessibility features each account turns on at
+ login, optional extras (an offline Wikipédia and groups of programs), updates,
+ the classroom (Veyon) role, and a problem report to send to whoever helps.
+ .
+ It changes nothing by itself: changes go through the existing Tabula tools
+ (tabula-configurar, tabula-filtro-aplicar, tabula-filtro-listas,
+ tabula-tempo-aplicar, tabula-laboratorio-restaurar,
+ tabula-acessibilidade-aplicar, tabula-conteudo), after an administrator types
+ their password. At the adult's first login with internet, it offers the
+ extras once; nothing is installed unless the adult chooses.
+ The accessibility page can also turn off the screen reader and the on-screen
+ keyboard that the login screen keeps on for every account.
+
+Package: tabula-conteudo
+Architecture: all
+Version: 0.3.0~alpha.1
+Priority: optional
+Section: education
+Maintainer: Projeto Tabula <contato@pospor.com>
+Installed-Size: 44
+Depends: ca-certificates, kiwix-tools, python3, xdg-utils
+Filename: pool/main/0.3/tabula-conteudo_0.3.0~alpha.1_all.deb
+Size: 10884
+MD5sum: 1ac76785519b398febffe57acf23d7b9
+SHA1: e11221f4138ca4074e4329a503bbfe0418d91d3c
+SHA256: 548b374fc7237e618c744328a01ab4cb938fd4e95159cc0b6b94a1eaa06b6e38
+SHA512: 90e0b1200bda9d798d0a1fcf4943b614f750164dbec033458947c8e0c9dab1b6f35877d60ec67557d646dcc538d9ec7ddfd5258fec6c35b970b52875f6f5b376
+Homepage: https://github.com/lucas-arantes/tabula-os
+Description: Tabula's optional offline content and programs
+ Tabula is a Debian Pure Blend for Brazilian schools and families.
+ .
+ tabula-conteudo installs, on request, what does not fit in the Tabula
+ image: an offline Wikipédia in Portuguese, downloaded from Kiwix and checked
+ against a known checksum, and groups of extra programs (tabula-extras-*)
+ from Tabula's repository. The adult chooses them in the Central da Escola.
+ .
+ Offline titles are served by kiwix-serve on this computer only and open in
+ each account's browser, so the account's website filter and settings apply.
+ They can also be installed from a file on a USB stick.
+
+Package: tabula-extras-ciencias
+Architecture: all
+Version: 0.3.0~alpha.1
+Priority: optional
+Section: metapackages
+Source: tabula-extras
+Maintainer: Projeto Tabula <contato@pospor.com>
+Installed-Size: 12
+Depends: kalzium, kbruch, step
+Filename: pool/main/0.3/tabula-extras-ciencias_0.3.0~alpha.1_all.deb
+Size: 2360
+MD5sum: 281c17b8b6187e12dfb8dffca7eb59d0
+SHA1: 82005e7a544ffca2eac5964472028fa1dd4acf6c
+SHA256: 0f9f1b49e02af3cf8b17bd1311449a352fa141d59ebb5c4da7fb4067d1044f50
+SHA512: 7ea15fa013fff89886d6cc907595e700724d6c86c8ecbccbf339f054f1b9c556bfcb0a5447bbce12e0a70f3e506ac80e39207d6d60af8ef111e6ee5505996bb5
+Homepage: https://github.com/lucas-arantes/tabula-os
+Description: Tabula extras for science and mathematics
+ Tabula is a Debian Pure Blend for Brazilian schools and families.
+ .
+ KBruch to practise fractions, Kalzium with the periodic table, and Step to
+ simulate physics. They also show in the Fundamental account's menu.
+ Installed on request from the Central da Escola.
+
+Package: tabula-extras-criar
+Architecture: all
+Version: 0.3.0~alpha.1
+Priority: optional
+Section: metapackages
+Source: tabula-extras
+Maintainer: Projeto Tabula <contato@pospor.com>
+Installed-Size: 8
+Depends: audacity, drawing, musescore3
+Filename: pool/main/0.3/tabula-extras-criar_0.3.0~alpha.1_all.deb
+Size: 2000
+MD5sum: 9625bca82148c4c345946fa47509df95
+SHA1: 9a8ea2603f7fd1baf9ffb5b73c27cd9c2cdb8b39
+SHA256: 4f8d0960c2465ddf4480b03e8918a36db55f0c3d249664e47c3e232b09c3137e
+SHA512: 2b227776cc474d382b6f635692c39c62c4f8c759fa1fb60c8ed8fd43e8669c34b9240b812915020d3f4dbfb5538ab6fe47ddc70e545ef449b60d625183f976cd
+Homepage: https://github.com/lucas-arantes/tabula-os
+Description: Tabula extras for creating: sound, drawing and music
+ Tabula is a Debian Pure Blend for Brazilian schools and families.
+ .
+ Optional programs for teenagers and adults: Audacity to record and edit
+ sound, Drawing to draw, and MuseScore to write sheet music. Installed on
+ request from the Central da Escola.
+
+Package: tabula-extras-escola
+Architecture: all
+Version: 0.3.0~alpha.1
+Priority: optional
+Section: metapackages
+Source: tabula-extras
+Maintainer: Projeto Tabula <contato@pospor.com>
+Installed-Size: 8
+Depends: libreoffice-help-pt-br, xournalpp
+Filename: pool/main/0.3/tabula-extras-escola_0.3.0~alpha.1_all.deb
+Size: 2020
+MD5sum: 72fbc67d20e05709addcee0e2b2db746
+SHA1: fb62876184f8c387e7b741aaed1a6daab7c2c7ab
+SHA256: d295180c41d28ca66ca57c045fb5823b8c3c3e3b7060c933a7bb56b972032a30
+SHA512: 1d70bf95fb42ba557891e6e10661ed1876977c7ed9b358c1862270b8b8db2f56bfe3961527357b148a7b1510e3215fea5f84badf86ad6a52fa4e25d365be1ca8
+Homepage: https://github.com/lucas-arantes/tabula-os
+Description: Tabula extras for the teacher
+ Tabula is a Debian Pure Blend for Brazilian schools and families.
+ .
+ Optional programs for the adult in charge: LibreOffice's help in Brazilian
+ Portuguese, which works without internet, and Xournal++ to write by hand on
+ PDFs and slides. Installed on request from the Central da Escola.
+
+Package: tabula-extras-programar
+Architecture: all
+Version: 0.3.0~alpha.1
+Priority: optional
+Section: metapackages
+Source: tabula-extras
+Maintainer: Projeto Tabula <contato@pospor.com>
+Installed-Size: 8
+Depends: geany
+Filename: pool/main/0.3/tabula-extras-programar_0.3.0~alpha.1_all.deb
+Size: 1940
+MD5sum: a581431c509e8f935147def2fa6210c4
+SHA1: 894af67d5c47a8b496820c93558c42efedd14d25
+SHA256: de420ff94b4c8887111533ac4b95514c87325e34301946f54767d07d6dce2fe4
+SHA512: 590d7d8978f5bf06996316b2a83841b53d07d0fc4cc1e244beb716a496c24ac29374d447b6b540c76e250690319a9829d85620e871ead73f6d61ee5b52abfa21
+Homepage: https://github.com/lucas-arantes/tabula-os
+Description: Tabula extras for programming
+ Tabula is a Debian Pure Blend for Brazilian schools and families.
+ .
+ Geany, a simple code editor for many languages, next to Thonny. Installed
+ on request from the Central da Escola.
+
+Package: tabula-filtro
+Architecture: all
+Version: 0.3.0~alpha.1
+Priority: optional
+Section: net
+Maintainer: Projeto Tabula <contato@pospor.com>
+Installed-Size: 57
+Depends: dnsmasq-base, idn2, nftables, publicsuffix, tabula-base
+Filename: pool/main/0.3/tabula-filtro_0.3.0~alpha.1_all.deb
+Size: 13288
+MD5sum: 2c075dd4a9f48a826802f36b983d6061
+SHA1: 45e08b565998a0b77e4674b71452006f2c01230d
+SHA256: 3907b88a40bf9865a333220c6165d03e186e0cc9f43733ee3035b493899af3fe
+SHA512: a8f7c12f2e89178898d932a3ae6ac3a72e27e04d014aebd8c3c2306d86dc7adcb47bdad435b2c0b57e867be2e78ef982975d2421077822ac293f0c3c9aa96dee
+Homepage: https://github.com/lucas-arantes/tabula-os
+Description: Tabula web filter for children's and students' accounts
+ Tabula is a Debian Pure Blend for Brazilian schools and families.
+ .
+ The shared accounts for children and students look up web addresses
+ through AdGuard DNS Family, which blocks adult sites and turns on
+ SafeSearch in Google, Bing and YouTube. The adult account is not filtered.
+ .
+ A local DNS relay (dnsmasq on 127.0.0.1:535) forwards only to AdGuard,
+ and nftables rules send the filtered accounts' DNS queries to it by user
+ ID, over IPv4 and IPv6. Encrypted DNS (DNS over TLS and DNS over QUIC)
+ is blocked for those accounts so it cannot be used to get around the
+ filter. The rules come back when nftables.service flushes the ruleset.
+ .
+ The administrator can block websites, and allow websites that AdGuard
+ blocks, for all filtered accounts on the computer. In home mode, the
+ filter can be turned off for a single account.
+
+Package: tabula-fundamental
+Architecture: all
+Version: 0.3.0~alpha.1
+Priority: optional
+Section: misc
+Maintainer: Projeto Tabula <contato@pospor.com>
+Installed-Size: 39
+Depends: firefox-esr, gcompris-qt, libreoffice-gtk3, libreoffice-l10n-pt-br, libreoffice-writer, tabula-base, tabula-gcompris-vozes, tuxpaint, tuxtype
+Filename: pool/main/0.3/tabula-fundamental_0.3.0~alpha.1_all.deb
+Size: 4916
+MD5sum: 179b23f4178d05d5a6f856ec24c24298
+SHA1: 726e48003663d7a83b8c8ed41c95a0806e994f80
+SHA256: 3562d434730e662fefb409a7f13c52156fb5f9ec41915b7c642671c592d84b3b
+SHA512: 17ef22d81dd00b83166c67d93258d554acff45b74f341b73669e9661d831c3661df617239bda0bdf4b781d60c2a42d2f9744ecae8b765397d37c5f159e32041f
+Homepage: https://github.com/lucas-arantes/tabula-os
+Description: Tabula profile for children aged 6 to 14 (Ensino Fundamental)
+ Tabula is a Debian Pure Blend for Brazilian schools and families.
+ .
+ This package adds the Fundamental account type: a simple Xfce desktop
+ whose menu shows only the apps for this age group (learning activities,
+ drawing, typing practice, a word processor, the web browser and the file
+ manager). Firefox opens on a Tabula start page with sites for learning.
+ The installer or tabula-configurar creates the shared account.
+
+Package: tabula-gcompris-vozes
+Architecture: all
+Version: 0.3.0~alpha.1
+Priority: optional
+Section: games
+Maintainer: Projeto Tabula <contato@pospor.com>
+Installed-Size: 10689
+Depends: gcompris-qt
+Filename: pool/main/0.3/tabula-gcompris-vozes_0.3.0~alpha.1_all.deb
+Size: 7866812
+MD5sum: e73095ef13722a844877160c78447684
+SHA1: fa5bb33fc55cbe7bee7ea8866f0cb1f5b086863d
+SHA256: c57154af13f5d074d77afc031b18c263d4c73877635b256320ab936b16030e60
+SHA512: 885a3ccc257826f86065a8255226b352eb442dd9fa55193400890d353b8b3e31c6a6d932ff9707d3fc4e12f2f5199546a665cbd453f4a492e936f2a7275967f0
+Homepage: https://github.com/lucas-arantes/tabula-os
+Description: Brazilian Portuguese voices for GCompris, installed offline
+ GCompris reads letters, numbers, words and instructions aloud, which
+ matters for children who cannot read yet. Debian's gcompris-qt-data does
+ not include the voices; GCompris would download them from KDE's servers.
+ .
+ This package installs the Brazilian Portuguese voice recordings where
+ GCompris finds them without a network connection.
+
+Package: tabula-infantil
+Architecture: all
+Version: 0.3.0~alpha.1
+Priority: optional
+Section: misc
+Maintainer: Projeto Tabula <contato@pospor.com>
+Installed-Size: 73
+Depends: accountsservice, adduser, fonts-sil-andika, gcompris-qt, tabula-gcompris-vozes, lightdm, mate-polkit, tabula-base, tabula-lancador, tuxpaint, tuxpaint-stamps-default, xdg-user-dirs, xfwm4
+Filename: pool/main/0.3/tabula-infantil_0.3.0~alpha.1_all.deb
+Size: 11212
+MD5sum: b811478aa457fd442d5bc125d9c08e99
+SHA1: 12db426e1377debaf8c9da02710d95eceb9f8454
+SHA256: 8808ee7db74fff26fbbae270b3a89585c5d8fa97221dfa1f7dab9c884c468661
+SHA512: 3f107952fe8fba210eb5726aa367a4f42ed59a05ec7642e8535004a461bf3ac9ff9aa562e0a14580477bb899375700992697ad3ec3d3da9f19e24e254b2acbdc
+Homepage: https://github.com/lucas-arantes/tabula-os
+Description: Tabula profile for early childhood education (Educação Infantil)
+ Tabula is a Debian Pure Blend for Brazilian schools and families.
+ .
+ This package adds the Infantil session: children see only the full-screen
+ kid launcher with big tiles for GCompris and Tux Paint, with no panel,
+ desktop or settings. Drawings and other work are saved in "Meus Trabalhos".
+ .
+ Run tabula-infantil-criar-conta as root to create the children's account
+ and log it in automatically when the computer starts.
+
+Package: tabula-instalador
+Architecture: all
+Version: 0.3.0~alpha.1
+Priority: optional
+Section: utils
+Maintainer: Projeto Tabula <contato@pospor.com>
+Installed-Size: 821
+Provides: calamares-settings
+Depends: calamares (>= 3.3.14), calamares (<< 3.3.15~), dosfstools, e2fsprogs, gdisk, parted, libglib2.0-bin, os-prober, pkexec, qml6-module-qtquick, rsync, sudo, tabula-infantil, tabula-tema, x11-xserver-utils, xdg-user-dirs
+Conflicts: calamares-settings
+Filename: pool/main/0.3/tabula-instalador_0.3.0~alpha.1_all.deb
+Size: 179780
+MD5sum: 176717ff6fbcf9af7611f39641d95a78
+SHA1: 347933219cb09be0398bf461cb910441cda82916
+SHA256: b3eaa24ea40b7d73ae68112cf00da3d3375f5955ecf759237af6b395dd99d5a6
+SHA512: d329a9bd4b671b561571d819e89f598ffa9c45fb9f80a0476745db75f88b09e4b94b3e54d00a489d2b914cd5d6bdc6bf9d454e40e0b6133dfcc4cdcaf56818d8
+Homepage: https://github.com/lucas-arantes/tabula-os
+Description: Tabula installer settings and branding for Calamares
+ Tabula is a Debian Pure Blend for Brazilian schools and families.
+ .
+ This package configures the Calamares installer for the Tabula live
+ USB stick: Brazilian defaults, the quick install and install-next-to-
+ Windows options, offline boot loader setup, the children's account, and
+ desktop icons to install Tabula or try the kid mode in the live session.
+ Its Calamares translation fixes the Brazilian Portuguese text and
+ translates time zone and keyboard names.
+ .
+ It also holds tabula-instalar-lab, which installs a whole lab without
+ questions from a USB stick prepared with tabula-preparar-pendrive.
+
+Package: tabula-laboratorio
+Architecture: all
+Version: 0.3.0~alpha.1
+Priority: optional
+Section: misc
+Maintainer: Projeto Tabula <contato@pospor.com>
+Installed-Size: 201
+Depends: avahi-daemon, libnss-mdns, lightdm, rsync, tabula-base (>= 0.3.0~alpha.1), veyon-plugins, veyon-service
+Filename: pool/main/0.3/tabula-laboratorio_0.3.0~alpha.1_all.deb
+Size: 41296
+MD5sum: 76b492a6a4a329a475354124f55fbeb3
+SHA1: fa2ea42a1670f105a680d71946bab955b961428f
+SHA256: 7b5505af4858ead7d7c7c04ea4e6040b7e547a26862d74a45f05562dd6f382f9
+SHA512: 288768b4b3fb1e104ee11f04c3e1bddc3d9a248c5cd5ba5d406773676b5eba828435c3bfefb56527ff0218e67c972ba60518b4a9c647fa1e8396025dbf4411c8
+Homepage: https://github.com/lucas-arantes/tabula-os
+Description: Tabula lab mode: shared accounts start clean every time
+ Tabula is a Debian Pure Blend for Brazilian schools and families.
+ .
+ In school mode, the shared student accounts go back to a clean copy every
+ time someone logs in, so each class finds the same desktop no matter what
+ the previous one changed. Work saved in "Meus Trabalhos" is kept.
+ .
+ tabula-configurar marks which accounts are reset. The reset happens at
+ login, so a session cut short by a power failure is still cleaned up.
+ .
+ tabula-veyon sets up Veyon so the teacher can see and help the students'
+ computers. Veyon runs only on student PCs in school mode. In home mode it
+ stays off, and the computer drops the teacher's key.
+
+Package: tabula-lancador
+Architecture: all
+Version: 0.3.0~alpha.1
+Priority: optional
+Section: x11
+Maintainer: Projeto Tabula <contato@pospor.com>
+Installed-Size: 117
+Depends: fonts-sil-andika, gir1.2-atk-1.0, gir1.2-gtk-3.0, pkexec, python3-gi, python3:any
+Recommends: gir1.2-keybinder-3.0, gir1.2-wnck-3.0, papirus-icon-theme
+Suggests: tabula-acessibilidade
+Filename: pool/main/0.3/tabula-lancador_0.3.0~alpha.1_all.deb
+Size: 25364
+MD5sum: 341377a4479d65fad389cd1c1c83bac8
+SHA1: 271ad01a322e631d6624fe14e86aea1cb2b7de19
+SHA256: 8dfb36892eb998e37d8d2df9ad8249cdd49af6a97b559f02f2a81928b2772ea7
+SHA512: 8582fc85188985266d0f4a8fd496cae39a3fcd0c1131d9492eef3796d701f7d9fa4e712515a7e52f97c3ee9e9036dd98b40e43cc77ef230e528246f1af97b177
+Homepage: https://github.com/lucas-arantes/tabula-os
+Description: full-screen app launcher for young children
+ The Tabula kid launcher fills the screen with a few big tiles, one per
+ app, labelled in capital letters with the Andika typeface. Children open
+ an app with one click and come back to the launcher when they close it.
+ Leaving the launcher asks for an adult's password.
+ .
+ An adult can turn on the screen reader, the on-screen keyboard, high
+ contrast, larger text and a dyslexia-friendly typeface from the
+ accessibility button. Super+Alt+S turns the screen reader on and off
+ without a password.
+ .
+ The list of apps is read from /etc/tabula/infantil/aplicativos.conf, or
+ from the default list in /usr/share/tabula/infantil/aplicativos.conf.
+
+Package: tabula-medio
+Architecture: all
+Version: 0.3.0~alpha.1
+Priority: optional
+Section: misc
+Maintainer: Projeto Tabula <contato@pospor.com>
+Installed-Size: 21
+Depends: firefox-esr, libreoffice-calc, libreoffice-gtk3, libreoffice-impress, libreoffice-l10n-pt-br, libreoffice-writer, tabula-base, thonny
+Recommends: stellarium
+Filename: pool/main/0.3/tabula-medio_0.3.0~alpha.1_all.deb
+Size: 3572
+MD5sum: aaedafc9d7595639275bdf78409d6a81
+SHA1: 4cc22982adaac23a265439d161cce68f8df3a8b3
+SHA256: f5f2f491e6cd779121439c40fca775c79ba9129827b2600b2668a15c369bdc39
+SHA512: 32b7d0d2b671b5de68c4a4b1c224e47df6551266330ba52db2406fba21112f744fd87266d23c95e0ec8bf7aea6663c4a23b0c4d47ecdd1f805b89a23d7aa73e6
+Homepage: https://github.com/lucas-arantes/tabula-os
+Description: Tabula profile for teenagers aged 15 to 17 (Ensino Médio)
+ Tabula is a Debian Pure Blend for Brazilian schools and families.
+ .
+ This package adds the Médio account type: the full Tabula desktop with
+ office apps and Thonny for learning Python. Firefox opens on a Tabula
+ start page with sites for learning. The installer or tabula-configurar
+ creates the shared account.
+
+Package: tabula-professor
+Architecture: all
+Version: 0.3.0~alpha.1
+Priority: optional
+Section: misc
+Maintainer: Projeto Tabula <contato@pospor.com>
+Installed-Size: 18
+Depends: dosfstools, fdisk, libreoffice-calc, libreoffice-gtk3, libreoffice-impress, libreoffice-l10n-pt-br, libreoffice-writer, mtools, openssl, tabula-base, tabula-laboratorio, veyon-configurator, veyon-master
+Filename: pool/main/0.3/tabula-professor_0.3.0~alpha.1_all.deb
+Size: 5352
+MD5sum: f88c143e31b10f2f16e2b19a344eda3e
+SHA1: e4e1b450eab5c7a546845b11b21ac7f04832ec54
+SHA256: 139ae1559e2de1b3cd1d4b5f035329788172323ec437ce282d6a15fd083cb6fe
+SHA512: 9e9b463609d7944ec32caf2ffcfd5293954da54367166edc489299efc355d6f3454935ef07a0d18996398d3261f091a85a85b93446aa5c7c36ea761089ece5b4
+Homepage: https://github.com/lucas-arantes/tabula-os
+Description: Tabula tools for teachers and the adult account
+ Tabula is a Debian Pure Blend for Brazilian schools and families.
+ .
+ This package adds what the computer's adult account needs: office apps,
+ Veyon Master to see and help the students' computers in a lab, and
+ tabula-preparar-pendrive, which makes a USB stick that installs a whole
+ lab without questions.
+
+Package: tabula-repositorio
+Architecture: all
+Version: 0.3.0~alpha.1
+Priority: optional
+Section: misc
+Maintainer: Projeto Tabula <contato@pospor.com>
+Installed-Size: 34
+Depends: apt (>= 2.4)
+Filename: pool/main/0.3/tabula-repositorio_0.3.0~alpha.1_all.deb
+Size: 5252
+MD5sum: 82429ce9c8eff5a5ebd639939ca244a6
+SHA1: a2883c64329a9de83d3301c2d39962d20c04a28e
+SHA256: 7beb1ee8c7d1ccfc2de77e00b23c152d9b7b833f882aae052144b467aed570d1
+SHA512: 3039ce862b9dc226c12e96d96f0fd05ace41d39c23605ea493518d4731255a02d9dbc8f46ff2ffac8f20779fc7371f78d67da6fe3e6e8aef35adb32a48c11d0f
+Homepage: https://github.com/lucas-arantes/tabula-os
+Description: Tabula's package repository and its signing key
+ Tabula is a Debian Pure Blend for Brazilian schools and families.
+ .
+ This package adds Tabula's own APT repository, so installed computers
+ receive fixes to Tabula's packages, and lets unattended-upgrades install
+ them. Each release line (for example 0.3) is its own suite: moving to the
+ next line is a separate step.
+ .
+ It also adds Debian's non-free area for the screen reader's Brazilian
+ Portuguese voice only; an APT pin keeps every other non-free package out.
+
+Package: tabula-tema
+Architecture: all
+Version: 0.3.0~alpha.1
+Priority: optional
+Section: x11
+Maintainer: Projeto Tabula <contato@pospor.com>
+Installed-Size: 9072
+Depends: fonts-inter, papirus-icon-theme, plymouth
+Recommends: gtk2-engines-murrine, gtk2-engines-pixbuf, plymouth-label
+Filename: pool/main/0.3/tabula-tema_0.3.0~alpha.1_all.deb
+Size: 2592604
+MD5sum: 0a15e76686205734ff3e99b2a6db7af1
+SHA1: ee121b19f7a83bbdb05c9dc549af8f61bdad4fb1
+SHA256: bbcbdbdd475f8574240b761bd2af3a847d8cf9dcc0d162036e55eea0193344a7
+SHA512: bfead4053074ea4cb39b7e3f13dda53f7184fefb539e2b1ef3b1a1f647a5caf8e05b8fb622fa2cc3598af7db18a1b422b6e328eab60f07fc452ee61ab833ba60
+Homepage: https://github.com/lucas-arantes/tabula-os
+Description: Tabula look: theme, icons, wallpapers, login and boot screens
+ Tabula is a Debian Pure Blend for Brazilian schools and families.
+ .
+ This package holds Tabula's visual identity, built from its design tokens:
+ a GTK 3/4 and Xfce window theme based on Orchis in light and dark versions,
+ a Papirus-based icon theme with slate blue folders, the Tabula logo,
+ wallpapers for each profile, the login screen settings and the boot splash.
+
+Package: tabula-tempo
+Architecture: all
+Version: 0.3.0~alpha.1
+Priority: optional
+Section: admin
+Maintainer: Projeto Tabula <contato@pospor.com>
+Installed-Size: 87
+Depends: libpam-modules, libpam-runtime, passwd, procps, systemd-timesyncd | time-daemon, tabula-base, timekpr-next (>= 0.5.4)
+Filename: pool/main/0.3/tabula-tempo_0.3.0~alpha.1_all.deb
+Size: 17812
+MD5sum: 034dcbbaa3a3ef00d52ef77ba2d25d86
+SHA1: 4c1b0e23797588ff6bcf56ef9d3b4b13447d939d
+SHA256: c6f1c189e2d3dabc6088ddb823a1754b7186abb018878d2623a612851c645096
+SHA512: ec27e5280ff9d39f1d1e1fa7704ef95f73f60cba1b66c5df2c6d41b03c0d83b327d966440dc5a03fdfb243a5d976f8f6f95bb9fe17644f226e88706bbc099c33
+Homepage: https://github.com/lucas-arantes/tabula-os
+Description: Tabula screen time for children's accounts at home
+ Tabula is a Debian Pure Blend for Brazilian schools and families.
+ .
+ In home mode a parent can give the children's accounts (Infantil and
+ Fundamental) a daily time limit in the Central da Escola. timekpr-next
+ counts the time, warns the child and ends the session when the time is up.
+ Other accounts, including the adult's, are never limited, and school mode
+ turns the limits off. While a limit is in force, that account cannot log in
+ on a text console, where the time would not be counted.
+ .
+ It also carries a Brazilian Portuguese translation of timekpr-next's
+ messages.
+
+Package: tabula-vlibras
+Architecture: all
+Version: 0.3.0~alpha.1
+Priority: optional
+Section: web
+Maintainer: Projeto Tabula <contato@pospor.com>
+Installed-Size: 25166
+Depends: firefox-esr | firefox
+Filename: pool/main/0.3/tabula-vlibras_0.3.0~alpha.1_all.deb
+Size: 25759704
+MD5sum: e4bdc495caf4d61d99477c4ea84d848b
+SHA1: de4b8524cf40823ff015ec2d37267c5c4046ea77
+SHA256: cd14f1df00ebebfd37fb35c2ca95b677c7aa0acbac1f381016642997ad65c37c
+SHA512: d7118948efab69a27dbcdc86d1bda78592c11d2c4975fb4108371ee3328d8db6b821eac57c5c7459f5dc5611093d22d82bbd3520914767c58256cca25df3d4ef
+Homepage: https://github.com/lucas-arantes/tabula-os
+Description: VLibras add-on for Firefox (Libras translation)
+ VLibras add-on for Firefox (Libras translation), installed for every
+ account by Tabula's Firefox policy. It sends only the text the user asks
+ to translate to the government's VLibras service, and only when asked;
+ the add-on has no usage statistics.
+ .
+ The add-on is free software (LGPL 3.0) except for its 3D avatar player, a
+ compiled Unity WebGL build whose engine is not free software. Tabula ships
+ it unchanged, as Mozilla signed it. Removing this package keeps the add-on
+ out of new Firefox profiles.
+
